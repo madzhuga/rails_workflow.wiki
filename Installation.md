@@ -18,7 +18,7 @@ Rails.application.routes.draw do
   mount RailsWorkflow::Engine => '/workflow', as: 'workflow'
 ...
 end
-```ruby
+```
 
 Generate all models:
 
