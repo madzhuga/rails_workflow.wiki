@@ -8,7 +8,7 @@ Create few products so that customers will be able to creat orders. You just nee
 
 When everything is installed, navigate to http://localhost:3000/workflow/ and click ‘Processes’. You should see something like that:
 
-![Rails Workflow Configuration](../images/config_1.png)
+![Rails Workflow Configuration](/madzhuga/rails_workflow/master/images/config_1.png?raw=true)
 
 Click ‘Configuration’ You will see empty list of process templates.
 
