@@ -7,18 +7,17 @@ I scaffolded Product, Order and OrderLine for that demo application. I am not tr
 Create few products so that customers will be able to creat orders. You just need to specify name, stock quantity and minimum quantity for any product. We will use minimum quantity later when we will add stock provisioning process. Or you can use dump I added to commit.
 
 When everything is installed, navigate to http://localhost:3000/workflow/ and click ‘Processes’. You should see something like that:
-
-![Rails Workflow Configuration](/madzhuga/rails_workflow/master/images/config_1.png?raw=true)
+![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_1.png?raw=true)
 
 Click ‘Configuration’ You will see empty list of process templates.
 
 Click on ‘Add Process Template’ and create new one. Only thing you need to fill in ‘New Process Template’ form is it’s title. Fill it with ‘Processing Order’ and click ‘Save’.
-![Rails Workflow Configuration](../images/config_2.png)
+![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_2.png)
 
 When customer creates new order, system starts process for it. First it validates order positions to check if they are valid (since this is example application we will fail that validation). If order validation fails, system creates user operation for sales team to correct order (for example contact customer and update order lines).
 
 Click ‘Add Operation’ and select ‘Default Operation’ from operations list. Fill new operation title with ‘Order Validation’ and set operation class to ‘OrderValidation’.
-![Rails Workflow Configuration](../images/config_3.png)
+![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_3.png)
 
 Each operation has context which we can use to store and propagate some variables between operations. I will describe context in details in separate post but here just let’s say that we added orderValid = false to operation context. We will use it in next operation.
 
@@ -40,7 +39,7 @@ The only thing this operation doing is setting orderValid to false.
 Later we will modify this process and create child process for postponed order if some order positions are absent in stock right now. When they will be delivered to warehouse that postponed orders will start. But right now there will be simple user operation to correct order information.
 
 On process template click ‘Add Operation’ and select ‘Operation for User by Role’. Set Role to ‘Sales Team’, title to ‘Correct Invalid Order Information’, operation class to ‘ProcessInvalidOrder’ and operation template class to ‘ProcessInvalidOrderTemplate’.
-![Rails Workflow Configuration](../images/config_4.png)
+![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_4.png)
 
 In dependencies check “Order Validation” and “Done” state. This way when “Order Validation” will be completed and get “Done” state ProcessInvalidOrderTemplate’s resolve_dependency will get that operation to calculate if it need to create new operation.
 
@@ -57,7 +56,7 @@ We always set orderValid to false – resolve_dependency will always return true
 Click ‘Save’.
 
 Next operation will reserve ordered positions in stock. Add another default operation to our process: ‘Reserve Stock Positions’. Important to note that you need to check ‘Order Validation’ with ‘Done’ status and ‘Correct Order Information’ with ‘Done’ status.
-![Rails Workflow Configuration](../images/config_5.png)
+![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_5.png)
 
 When any of these operations completed with ‘Done’ status – ResolveStockPositionsTemplate will check if context orderValid = true and create new operation. If first operation had orderValid = false and second operation completed having orderValid = true – then this operaiton will be created after second operation.
 
@@ -65,7 +64,7 @@ Dependency resolution is very simple in Rails Workflow engine: when operation is
 
 Right now your process template looks like this:
 
-![Rails Workflow Configuration](../images/config_6.png)
+![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_6.png)
 
 Now update OrdersController’s create method:
 ```ruby
@@ -130,5 +129,3 @@ def update
     end
   end
 ```
-
-
