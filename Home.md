@@ -1,1 +1,1 @@
-Welcome to the rails_workflow wiki!
+You can download demo application [here](http://github.com/madzhuga/rails_workflow_demo/). Please note that there is database dump (db/dump.sql). I will update this application according to tutorial updates.
