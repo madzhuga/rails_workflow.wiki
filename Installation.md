@@ -1,17 +1,15 @@
-Add to Gemfile:
+Add to your Gemfile:
 ```ruby
 gem 'rails_workflow'
 ```
-and run 
-```bash
-$ bundle install
-```
+Then run `bundle install`
+
 Add to your config/application.rb
 ```ruby
 require 'rails_workflow'
 ```
 
-Mount engine to /workflow routes:
+Mount engine:
 ```ruby
 Rails.application.routes.draw do
 ...
@@ -20,9 +18,10 @@ Rails.application.routes.draw do
 end
 ```
 
-Generate all models:
+Next, you need to run generators:
 
 ```bash
 $ rails generate rails_workflow:install
 $ bundle exec rake db:migrate
 ```
+It will generate necessary models.
