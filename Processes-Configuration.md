@@ -1,20 +1,40 @@
 WIP
 
-Here I am going to explain how to use rails_workflow gem to build complex business logic in Rails application. I wanted to create one big tutorial but then decided to split it to several posts describing one demo application.
+The engine creates processes using process templates. Process template holds information about manager class,  process class, and process template. Process template also has operations templates and their dependencies.  
 
-I scaffolded Product, Order and OrderLine for that demo application. I am not trying to create real world application so those scaffolds is just to allow us to configure and create processes. I will not describe product and order in details – you can check commit ['Order and Product scaffolds'](https://github.com/madzhuga/rails_workflow_demo/commit/77283e3aa5439169971f603cd782f373fcac07db) if you need to check anything but this is just dummy models to demonstrate workflow.
+## Manager class
+The Manager class is responsible for building process, starting it. It also gets notified when some operation completed. When some operation is completed, the manager class responsible for completing a process. It also should be extended to some other features like messaging between processes etc. 
 
-Create few products so that customers will be able to creat orders. You just need to specify name, stock quantity and minimum quantity for any product. We will use minimum quantity later when we will add stock provisioning process. Or you can use dump I added to commit.
+## Process class
+Process holds status information, responsible for processing and dependencies resolution. The process can start if has some operations. The process starts by starting not yet started operations. The process can be completed if has no incomplete operations and unresolved errors. When a process completes, it should notify parent operation (if there is any) - this way parent process will be notified that child process was completed.  
+
+### Dependencies resolution
+When some operation is completed, process class checks process template to find operations which depend on completed operation. Process class creates and starts new operations. This is a good point to customize building and starting new operations when some operation is completed.  
+
+## Process template
+Process template has information about operation templates and their dependencies. A process template is responsible for building process - by default, it creates process context and independent operations. It also responsible for building operations using operation templates.  
+
+## Operations, operation templates, and dependencies 
+An operation has operation template same way as a process has process template. 
+
+to be continued...
+
+
+ 
+
+I scaffolded Product, Order, and OrderLine for that demo application. I am not trying to create real world application so those scaffolds are just to allow us to configure and create processes. I will not describe product and order in details – you can check commit ['Order and Product scaffolds'](https://github.com/madzhuga/rails_workflow_demo/commit/77283e3aa5439169971f603cd782f373fcac07db) if you need to check anything but this is just dummy models to demonstrate workflow.
+
+Create few products so that customers will be able to creat orders. You just need to specify the name, stock quantity and minimum quantity for any product. We will use minimum quantity later when we will add stock provisioning process. Or you can use dump I added to commit.
 
 When everything is installed, navigate to http://localhost:3000/workflow/ and click ‘Processes’. You should see something like that:
 ![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_1.png?raw=true)
 
-Click ‘Configuration’ You will see empty list of process templates.
+Click ‘Configuration’ You will see the empty list of process templates.
 
-Click on ‘Add Process Template’ and create new one. Only thing you need to fill in ‘New Process Template’ form is it’s title. Fill it with ‘Processing Order’ and click ‘Save’.
+Click on ‘Add Process Template’ and create the new one. The only thing you need to fill in ‘New Process Template’ form is it’s title. Fill it with ‘Processing Order’ and click ‘Save’.
 ![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_2.png)
 
-When customer creates new order, system starts process for it. First it validates order positions to check if they are valid (since this is example application we will fail that validation). If order validation fails, system creates user operation for sales team to correct order (for example contact customer and update order lines).
+When the customer creates the new order, the system starts process for it. First it validates order positions to check if they are valid (since this is example application we will fail that validation). If order validation fails, system creates user operation for sales team to correct order (for example contact customer and update order lines).
 
 Click ‘Add Operation’ and select ‘Default Operation’ from operations list. Fill new operation title with ‘Order Validation’ and set operation class to ‘OrderValidation’.
 ![Rails Workflow Configuration](https://raw.githubusercontent.com/madzhuga/rails_workflow/master/images/config_3.png)
