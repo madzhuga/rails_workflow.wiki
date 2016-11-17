@@ -1,5 +1,3 @@
-WIP
-
 The engine creates processes using process templates. Process template holds information about manager class,  process class, and process template. Process template also has operations templates and their dependencies.  
 
 ## Manager class
