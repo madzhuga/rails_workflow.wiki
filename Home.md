@@ -1,1 +1,5 @@
 You can download demo application [here](http://github.com/madzhuga/rails_workflow_demo/). Please note that there is database dump (db/dump.sql). I will update this application according to tutorial updates.
+
+# Tutorials
+* [User operations in Ruby on Rails application](https://medium.com/@maximmadzhuga/user-operations-in-ruby-on-rails-application-bd943f962f50)
+
