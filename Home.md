@@ -2,5 +2,5 @@ You can download demo application [here](http://github.com/madzhuga/rails_workfl
 
 # Tutorials
 * [User operations in Ruby on Rails application](https://medium.com/@maximmadzhuga/user-operations-in-ruby-on-rails-application-bd943f962f50)
-* [Generic opertaions controller using rails_workflow](https://medium.com/@maximmadzhuga/generic-opertaions-controller-using-rails-workflow-83f833b7cf1a)
+* [Generic operations controller using rails_workflow](https://medium.com/@maximmadzhuga/generic-opertaions-controller-using-rails-workflow-83f833b7cf1a)
 
