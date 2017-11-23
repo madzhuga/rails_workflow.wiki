@@ -7,4 +7,5 @@ You can download demo application [here](http://github.com/madzhuga/rails_workfl
 * [User operation context in rails_workflow](https://medium.com/@maximmadzhuga/user-operation-context-in-rails-workflow-1d14b0b2b760)
 ## Events
 * [rails_workflow events support](https://medium.com/@maximmadzhuga/rails-workflow-events-support-e40626044bc5)
-
+## Process monitoring
+* [Custom operation context view in rails_workflow](https://medium.com/@maximmadzhuga/custom-operation-context-view-in-rails-workflow-9c83a172ecf0)
